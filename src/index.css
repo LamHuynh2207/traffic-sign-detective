@@ -53,9 +53,98 @@
   animation: badgePop 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, -16px, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--confetti-dx, 12px), 170px, 0) rotate(var(--confetti-rot, 240deg));
+  }
+}
+
+.animate-confetti-piece {
+  animation: confettiFall 1.6s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes roadDashScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-64px, 0, 0);
+  }
+}
+
+.animate-road-scroll {
+  animation: roadDashScroll 1.2s linear infinite;
+}
+
+.animate-road-scroll-fast {
+  animation: roadDashScroll 0.48s linear infinite;
+}
+
+@keyframes carDriveBob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+.animate-car-bob {
+  animation: carDriveBob 0.45s ease-in-out infinite;
+}
+
+@keyframes turboFlamePulse {
+  0%,
+  100% {
+    transform: scaleX(0.92) scaleY(0.95);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scaleX(1.22) scaleY(1.08);
+    opacity: 1;
+  }
+}
+
+.animate-turbo-flame {
+  transform-origin: right center;
+  animation: turboFlamePulse 0.22s ease-in-out infinite;
+}
+
+@keyframes obstacleBump {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-5px, -2px, 0);
+  }
+  40% {
+    transform: translate3d(5px, 1px, 0);
+  }
+  65% {
+    transform: translate3d(-3px, 0, 0);
+  }
+}
+
+.animate-car-bump {
+  animation: obstacleBump 0.42s ease-out 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-question-enter,
-  .animate-badge-reveal {
+  .animate-badge-reveal,
+  .animate-confetti-piece,
+  .animate-road-scroll,
+  .animate-road-scroll-fast,
+  .animate-car-bob,
+  .animate-turbo-flame,
+  .animate-car-bump {
     animation: none;
   }
 }

@@ -34,7 +34,7 @@ export const AchievementsScreen: React.FC<AchievementsScreenProps> = ({
                 MY ACHIEVEMENTS
               </h1>
               <p className="text-sm sm:text-base font-medium text-[#475569]">
-                Thành tích &amp; Huy hiệu thám tử giao thông
+                Thành tích &amp; Huy hiệu Đường Đua An Toàn
               </p>
             </div>
           </div>
@@ -54,7 +54,7 @@ export const AchievementsScreen: React.FC<AchievementsScreenProps> = ({
               className="min-h-[44px] px-5 py-2.5 bg-[#2196F3] hover:bg-[#1976D2] text-white font-display font-extrabold text-sm sm:text-base rounded-xl shadow-[0_3px_0_0_#1565C0] inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
             >
               <Play className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>START GAME</span>
+              <span>START RACE</span>
             </button>
           </div>
         </header>
@@ -115,7 +115,7 @@ export const AchievementsScreen: React.FC<AchievementsScreenProps> = ({
               Chưa có huy hiệu trong lượt này!
             </h2>
             <p className="text-base text-[#475569] mb-5">
-              Hãy hoàn thành 10 câu hỏi trong trò chơi để mở khóa huy hiệu Traffic Detective của riêng bạn.
+              Hãy hoàn thành 10 câu hỏi trên đường đua để mở khóa danh hiệu Traffic Champion của riêng bạn.
             </p>
             <button
               type="button"
@@ -123,15 +123,15 @@ export const AchievementsScreen: React.FC<AchievementsScreenProps> = ({
               className="min-h-[52px] px-8 py-3.5 bg-[#2196F3] hover:bg-[#1976D2] text-white font-display text-lg font-extrabold rounded-2xl shadow-[0_4px_0_0_#1565C0] inline-flex items-center gap-2 cursor-pointer"
             >
               <Play className="w-5 h-5" aria-hidden="true" />
-              <span>START GAME NOW</span>
+              <span>START RACE NOW</span>
             </button>
           </section>
         )}
 
-        {/* All 4 Detective Badge Tiers */}
+        {/* All 4 Racer Badge Tiers */}
         <section className="bg-white rounded-3xl border-2 border-[#D8E6F8] shadow-[0_8px_0_0_#D8E6F8] p-5 sm:p-7">
           <h3 className="font-display text-xl font-extrabold text-[#16243E] mb-4">
-            DETECTIVE BADGE LEVELS
+            RACER CHAMPION LEVELS
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {ALL_ACHIEVEMENT_TIERS.map((badge) => {

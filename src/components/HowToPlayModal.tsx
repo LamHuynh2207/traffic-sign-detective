@@ -9,28 +9,28 @@ interface HowToPlayModalProps {
 const STEPS = [
   {
     num: 1,
-    en: 'Read the question carefully.',
-    vi: 'Đọc kỹ câu hỏi.',
+    en: 'Choose your race car and mode (Solo or Team Race).',
+    vi: 'Chọn xe đua và chế độ Đua cá nhân hoặc Đua theo đội (2–4 đội).',
   },
   {
     num: 2,
-    en: 'Look at the traffic sign or situation.',
-    vi: 'Quan sát biển báo hoặc tình huống.',
+    en: 'Observe the traffic sign or driving situation ahead.',
+    vi: 'Quan sát biển báo hoặc tình huống giao thông trước mặt.',
   },
   {
     num: 3,
-    en: 'Choose the correct answer.',
-    vi: 'Chọn một đáp án đúng.',
+    en: 'Pick the right English answer (+10 pts) to pass obstacles.',
+    vi: 'Chọn đáp án đúng (+10 điểm) để xe vượt chướng ngại vật và nhận vật phẩm.',
   },
   {
     num: 4,
-    en: 'Get 10 points for each correct answer.',
-    vi: 'Mỗi câu đúng được 10 điểm.',
+    en: 'Answer 2–3 in a row for SPEED UP & TURBO BOOST!',
+    vi: 'Đúng 2 câu liên tiếp để Tăng tốc (SPEED UP), 3 câu để TURBO BOOST!',
   },
   {
     num: 5,
-    en: 'Complete all 10 questions.',
-    vi: 'Hoàn thành cả 10 câu để nhận huy hiệu.',
+    en: 'Finish all 3 stages (10 questions) to win your trophy.',
+    vi: 'Hoàn thành cả 3 chặng (10 câu) để về đích và nhận danh hiệu tay đua.',
   },
 ];
 

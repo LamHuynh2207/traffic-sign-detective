@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2, Compass, Home, RotateCcw, ShieldCheck, XCircle } from 'lucide-react';
 import { REAL_LIFE_SITUATIONS } from '../data/knowledgeData';
+import { soundManager } from '../utils/soundManager';
 import { TrafficIllustration } from './TrafficIllustrations';
 
 interface RealLifeChallengeProps {
@@ -16,10 +17,17 @@ export const RealLifeChallenge: React.FC<RealLifeChallengeProps> = ({
 
   const handleChoose = (situationId: number, optionId: 'A' | 'B' | 'C') => {
     if (selectedAnswers[situationId] !== undefined) return;
+    const situation = REAL_LIFE_SITUATIONS.find((s) => s.id === situationId);
+    if (situation && optionId === situation.correctAnswer) {
+      soundManager.playCorrect();
+    } else {
+      soundManager.playWrong();
+    }
     setSelectedAnswers((prev) => ({ ...prev, [situationId]: optionId }));
   };
 
   const handleReset = () => {
+    soundManager.playClick();
     setSelectedAnswers({});
   };
 

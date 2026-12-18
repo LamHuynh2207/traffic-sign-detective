@@ -22,6 +22,7 @@ import {
   type VocabularyCard,
 } from '../data/knowledgeData';
 import { isSpeechSupported, speakEnglishText } from '../data/lessonSummaryData';
+import { soundManager } from '../utils/soundManager';
 import { TrafficIllustration } from './TrafficIllustrations';
 
 interface KnowledgeCornerProps {
@@ -87,10 +88,17 @@ export const KnowledgeCorner: React.FC<KnowledgeCornerProps> = ({
 
   const handleSelectMiniAnswer = (qId: number, choice: 'should' | "shouldn't") => {
     if (miniAnswers[qId] !== undefined) return;
+    const item = GRAMMAR_MINI_QUIZ.find((q) => q.id === qId);
+    if (item && choice === item.correctAnswer) {
+      soundManager.playCorrect();
+    } else {
+      soundManager.playWrong();
+    }
     setMiniAnswers((prev) => ({ ...prev, [qId]: choice }));
   };
 
   const handleResetMiniQuiz = () => {
+    soundManager.playClick();
     setMiniAnswers({});
   };
 
@@ -146,6 +154,7 @@ export const KnowledgeCorner: React.FC<KnowledgeCornerProps> = ({
             <button
               type="button"
               onClick={() => {
+                soundManager.playClick();
                 setActiveSection('VOCABULARY');
                 setSelectedCard(null);
               }}
@@ -170,7 +179,10 @@ export const KnowledgeCorner: React.FC<KnowledgeCornerProps> = ({
 
             <button
               type="button"
-              onClick={() => setActiveSection('GRAMMAR')}
+              onClick={() => {
+                soundManager.playClick();
+                setActiveSection('GRAMMAR');
+              }}
               className={`min-h-[68px] p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex items-center gap-3.5 ${
                 activeSection === 'GRAMMAR'
                   ? 'bg-[#ECFDF3] border-[#37B76A] shadow-[0_4px_0_0_#37B76A]'
@@ -192,7 +204,10 @@ export const KnowledgeCorner: React.FC<KnowledgeCornerProps> = ({
 
             <button
               type="button"
-              onClick={() => setActiveSection('SAFETY_TIPS')}
+              onClick={() => {
+                soundManager.playClick();
+                setActiveSection('SAFETY_TIPS');
+              }}
               className={`min-h-[68px] p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex items-center gap-3.5 ${
                 activeSection === 'SAFETY_TIPS'
                   ? 'bg-[#FFF7ED] border-[#FF8A34] shadow-[0_4px_0_0_#FF8A34]'
