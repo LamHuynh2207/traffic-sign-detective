@@ -1,0 +1,8 @@
+{
+  "name": "Traffic Sign Detective",
+  "description": "Interactive Grade 7 English Unit 7 educational game for learning traffic signs and road safety with should/shouldn't.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

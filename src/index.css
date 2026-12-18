@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #F2F8FF;
+    color: #16243E;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes gentleFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-question-enter {
+  animation: gentleFadeUp 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes badgePop {
+  from {
+    opacity: 0;
+    transform: scale(0.84) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-badge-reveal {
+  animation: badgePop 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-question-enter,
+  .animate-badge-reveal {
+    animation: none;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 8mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    font-size: 11px !important;
+  }
+
+  .no-print,
+  button {
+    display: none !important;
+  }
+
+  .print-summary-root {
+    padding: 0 !important;
+    min-height: auto !important;
+  }
+
+  .print-summary-page {
+    max-width: 100% !important;
+    gap: 8px !important;
+  }
+
+  .print-summary-page > * + * {
+    margin-top: 8px !important;
+  }
+
+  .print-header,
+  .print-section {
+    box-shadow: none !important;
+    border-width: 1.5px !important;
+    border-radius: 12px !important;
+    padding: 10px 12px !important;
+    break-inside: avoid;
+  }
+
+  .print-header h1 {
+    font-size: 18px !important;
+  }
+
+  .print-section h2 {
+    font-size: 14px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .print-mindmap-svg {
+    max-height: 115px !important;
+  }
+
+  .print-vocab-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+  }
+
+  .print-vocab-card {
+    padding: 5px 8px !important;
+    border-radius: 8px !important;
+    border-width: 1px !important;
+  }
+
+  .print-two-col {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+}
