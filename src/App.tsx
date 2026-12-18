@@ -3,15 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { Suspense, lazy, useState } from 'react';
 import { ArrowLeft, CheckCircle2, Home, RotateCcw } from 'lucide-react';
-import { AchievementsScreen } from './components/AchievementsScreen';
 import { HowToPlayModal } from './components/HowToPlayModal';
-import { KnowledgeCorner } from './components/KnowledgeCorner';
-import { LessonSummary } from './components/LessonSummary';
-import { QuizScreen } from './components/QuizScreen';
-import { RealLifeChallenge } from './components/RealLifeChallenge';
-import { ResultScreen } from './components/ResultScreen';
 import { StartScreen } from './components/StartScreen';
 import { QUESTIONS, type OptionId } from './data/questions';
 import {
@@ -24,6 +18,25 @@ import {
   type GameState,
   type OfficialResultSnapshot,
 } from './utils/gameLogic';
+
+const AchievementsScreen = lazy(() =>
+  import('./components/AchievementsScreen').then((m) => ({ default: m.AchievementsScreen })),
+);
+const KnowledgeCorner = lazy(() =>
+  import('./components/KnowledgeCorner').then((m) => ({ default: m.KnowledgeCorner })),
+);
+const LessonSummary = lazy(() =>
+  import('./components/LessonSummary').then((m) => ({ default: m.LessonSummary })),
+);
+const RealLifeChallenge = lazy(() =>
+  import('./components/RealLifeChallenge').then((m) => ({ default: m.RealLifeChallenge })),
+);
+const QuizScreen = lazy(() =>
+  import('./components/QuizScreen').then((m) => ({ default: m.QuizScreen })),
+);
+const ResultScreen = lazy(() =>
+  import('./components/ResultScreen').then((m) => ({ default: m.ResultScreen })),
+);
 
 export default function App() {
   const [view, setView] = useState<AppView>('HOME');
@@ -96,89 +109,97 @@ export default function App() {
         />
       )}
 
-      {view === 'KNOWLEDGE' && (
-        <KnowledgeCorner
-          onBackHome={() => setView('HOME')}
-          onStartGame={handleStartGame}
-          onOpenChallenge={() => setView('CHALLENGE')}
-          onOpenSummary={() => setView('SUMMARY')}
-        />
-      )}
-
-      {view === 'SUMMARY' && (
-        <LessonSummary
-          onBackHome={() => setView('HOME')}
-          onOpenKnowledge={() => setView('KNOWLEDGE')}
-          onQuizMe={handleStartGame}
-        />
-      )}
-
-      {view === 'CHALLENGE' && (
-        <RealLifeChallenge
-          onBackHome={() => setView('HOME')}
-          onStartGame={handleStartGame}
-        />
-      )}
-
-      {view === 'ACHIEVEMENTS' && (
-        <AchievementsScreen
-          latestResult={latestOfficialResult}
-          onBackHome={() => setView('HOME')}
-          onStartGame={handleStartGame}
-        />
-      )}
-
-      {view === 'PLAYING' && (() => {
-        const currentQuestion = gameState.sessionQuestions[gameState.currentIndex];
-        const stats = calculateGameStats(gameState.answers, gameState.sessionQuestions);
-        return (
-          <QuizScreen
-            question={currentQuestion}
-            questionIndex={gameState.currentIndex}
-            totalQuestions={gameState.sessionQuestions.length}
-            score={stats.score}
-            selectedOption={gameState.answers[currentQuestion.id]}
-            currentCombo={gameState.currentCombo}
-            mode="OFFICIAL"
-            onSelectOption={handleSelectOfficialOption}
-            onNextQuestion={handleNextOfficialQuestion}
-            onGoHome={() => setView('HOME')}
+      <Suspense
+        fallback={
+          <div className="min-h-screen flex items-center justify-center p-6 text-lg font-display font-bold text-[#2196F3]">
+            Loading...
+          </div>
+        }
+      >
+        {view === 'KNOWLEDGE' && (
+          <KnowledgeCorner
+            onBackHome={() => setView('HOME')}
+            onStartGame={handleStartGame}
+            onOpenChallenge={() => setView('CHALLENGE')}
+            onOpenSummary={() => setView('SUMMARY')}
           />
-        );
-      })()}
+        )}
 
-      {view === 'RESULTS' && latestOfficialResult && (
-        <ResultScreen
-          result={latestOfficialResult}
-          onPlayAgain={handleStartGame}
-          onPractiseMistakes={handleStartPracticeMistakes}
-          onOpenAchievements={() => setView('ACHIEVEMENTS')}
-          onBackHome={() => setView('HOME')}
-        />
-      )}
-
-      {view === 'PRACTICE_MISTAKES' && practiceState && (() => {
-        const currentQuestion = practiceState.sessionQuestions[practiceState.currentIndex];
-        const practiceStats = calculateGameStats(
-          practiceState.answers,
-          practiceState.sessionQuestions,
-        );
-        return (
-          <QuizScreen
-            question={currentQuestion}
-            questionIndex={practiceState.currentIndex}
-            totalQuestions={practiceState.sessionQuestions.length}
-            score={practiceStats.score}
-            selectedOption={practiceState.answers[currentQuestion.id]}
-            currentCombo={practiceState.currentCombo}
-            mode="PRACTICE"
-            onSelectOption={handleSelectPracticeOption}
-            onNextQuestion={handleNextPracticeQuestion}
-            onGoHome={() => setView('HOME')}
-            onBackToResults={() => setView('RESULTS')}
+        {view === 'SUMMARY' && (
+          <LessonSummary
+            onBackHome={() => setView('HOME')}
+            onOpenKnowledge={() => setView('KNOWLEDGE')}
+            onQuizMe={handleStartGame}
           />
-        );
-      })()}
+        )}
+
+        {view === 'CHALLENGE' && (
+          <RealLifeChallenge
+            onBackHome={() => setView('HOME')}
+            onStartGame={handleStartGame}
+          />
+        )}
+
+        {view === 'ACHIEVEMENTS' && (
+          <AchievementsScreen
+            latestResult={latestOfficialResult}
+            onBackHome={() => setView('HOME')}
+            onStartGame={handleStartGame}
+          />
+        )}
+
+        {view === 'PLAYING' && (() => {
+          const currentQuestion = gameState.sessionQuestions[gameState.currentIndex];
+          const stats = calculateGameStats(gameState.answers, gameState.sessionQuestions);
+          return (
+            <QuizScreen
+              question={currentQuestion}
+              questionIndex={gameState.currentIndex}
+              totalQuestions={gameState.sessionQuestions.length}
+              score={stats.score}
+              selectedOption={gameState.answers[currentQuestion.id]}
+              currentCombo={gameState.currentCombo}
+              mode="OFFICIAL"
+              onSelectOption={handleSelectOfficialOption}
+              onNextQuestion={handleNextOfficialQuestion}
+              onGoHome={() => setView('HOME')}
+            />
+          );
+        })()}
+
+        {view === 'RESULTS' && latestOfficialResult && (
+          <ResultScreen
+            result={latestOfficialResult}
+            onPlayAgain={handleStartGame}
+            onPractiseMistakes={handleStartPracticeMistakes}
+            onOpenAchievements={() => setView('ACHIEVEMENTS')}
+            onBackHome={() => setView('HOME')}
+          />
+        )}
+
+        {view === 'PRACTICE_MISTAKES' && practiceState && (() => {
+          const currentQuestion = practiceState.sessionQuestions[practiceState.currentIndex];
+          const practiceStats = calculateGameStats(
+            practiceState.answers,
+            practiceState.sessionQuestions,
+          );
+          return (
+            <QuizScreen
+              question={currentQuestion}
+              questionIndex={practiceState.currentIndex}
+              totalQuestions={practiceState.sessionQuestions.length}
+              score={practiceStats.score}
+              selectedOption={practiceState.answers[currentQuestion.id]}
+              currentCombo={practiceState.currentCombo}
+              mode="PRACTICE"
+              onSelectOption={handleSelectPracticeOption}
+              onNextQuestion={handleNextPracticeQuestion}
+              onGoHome={() => setView('HOME')}
+              onBackToResults={() => setView('RESULTS')}
+            />
+          );
+        })()}
+      </Suspense>
 
       {view === 'PRACTICE_DONE' && practiceState && (() => {
         const practiceStats = calculateGameStats(
